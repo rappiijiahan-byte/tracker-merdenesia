@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tracker Merdenesia - Sistem Pantau Proyek Desa
 
-## Getting Started
+Aplikasi transparansi dan monitoring proyek pembangunan Desa Merden.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Publik (Warga)
+- **Dashboard Statistik**: Ringkasan total proyek, anggaran, dan status.
+- **Peta Transparansi**: Daftar proyek dengan detail anggaran, sumber dana, dan progres.
+- **Detail Proyek**: Log harian, galeri foto, dan lokasi.
+- **Dasar Hukum**: Halaman transparansi regulasi.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Admin (Pemerintah Desa)
+- **Login Secure**: Akses khusus admin.
+- **Manajemen Proyek**: Tambah, Edit, Hapus data proyek.
+- **Update Progres**: Checklist sub-pekerjaan (Persiapan, Material, Utama, Finishing) dengan kalkulasi otomatis.
+- **Jurnal Harian**: Input log aktivitas lapangan.
+- **Geotagging**: Input koordinat lokasi proyek.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Teknologi
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS v4, Lucide Icons
+- **Database**: Mock Data (Ready for Firebase Integration)
+- **Charts**: Recharts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cara Menjalankan
 
-## Learn More
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Setup Environment Variables**
+   Salin `.env.local.example` ke `.env.local` dan isi konfigurasi Firebase Anda.
+   ```bash
+   cp .env.local.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Jalankan Development Server**
+   ```bash
+   npm run dev
+   ```
+   Buka [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Kredensial Admin Demo
+- **Username**: `admin`
+- **Password**: `merdenesia1`
 
-## Deploy on Vercel
+## PWA (Progressive Web App)
+Konfigurasi PWA telah disiapkan di `next.config.ts` namun dinonaktifkan sementara untuk stabilitas build dengan Turbopack.
+Untuk mengaktifkan:
+1. Uncomment blok konfigurasi PWA di `next.config.ts`.
+2. Pastikan build menggunakan Webpack atau tunggu dukungan penuh Turbopack untuk plugin PWA.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Struktur Project
+- `src/app/(public)`: Halaman publik.
+- `src/app/(admin)`: Halaman admin (protected).
+- `src/components`: Komponen UI reusable.
+- `src/lib/firebase.ts`: Konfigurasi database.
